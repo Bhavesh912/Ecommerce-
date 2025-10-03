@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Your Online Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-bag me-2"></i>ShopHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu" id="categoriesMenu">
+                            <li><a class="dropdown-item" href="#" data-category="electronics">Electronics</a></li>
+                            <li><a class="dropdown-item" href="#" data-category="clothing">Clothing</a></li>
+                            <li><a class="dropdown-item" href="#" data-category="home">Home & Garden</a></li>
+                            <li><a class="dropdown-item" href="#" data-category="books">Books</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <form class="d-flex me-3" id="searchForm">
+                        <input class="form-control me-2" type="search" placeholder="Search products..." id="searchInput">
+                        <button class="btn btn-outline-light" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                    <a href="cart.html" class="btn btn-outline-light me-2">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge bg-danger" id="cartCount">0</span>
+                    </a>
+                    <a href="admin.html" class="btn btn-outline-light">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold">Welcome to Bhavesh ki Dukaan</h1>
+                    <p class="lead">Discover millions of products with fast delivery and great prices</p>
+                    <button class="btn btn-primary btn-lg" onclick="scrollToProducts()">Shop Now</button>
+                </div>
+                <div class="col-lg-6">
+                    <svg width="400" height="300" viewBox="0 0 400 300" class="img-fluid">
+                        <rect x="50" y="50" width="300" height="200" rx="10" fill="#e9ecef" stroke="#6c757d"/>
+                        <rect x="70" y="70" width="80" height="60" rx="5" fill="#007bff"/>
+                        <rect x="160" y="70" width="80" height="60" rx="5" fill="#28a745"/>
+                        <rect x="250" y="70" width="80" height="60" rx="5" fill="#ffc107"/>
+                        <rect x="70" y="140" width="80" height="60" rx="5" fill="#dc3545"/>
+                        <rect x="160" y="140" width="80" height="60" rx="5" fill="#6f42c1"/>
+                        <rect x="250" y="140" width="80" height="60" rx="5" fill="#20c997"/>
+                        <text x="200" y="230" text-anchor="middle" fill="#6c757d" font-size="14">Your Shopping Destination</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters and Products Section -->
+    <section class="py-5" id="productsSection">
+        <div class="container">
+            <div class="row">
+                <!-- Filters Sidebar -->
+                <div class="col-lg-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Filters</h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- Category Filter -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Category</label>
+                                <select class="form-select" id="categoryFilter">
+                                    <option value="">All Categories</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="home">Home & Garden</option>
+                                    <option value="books">Books</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Price Range Filter -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Price Range</label>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <input type="number" class="form-control" placeholder="Min" id="minPrice">
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="number" class="form-control" placeholder="Max" id="maxPrice">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Sort By -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Sort By</label>
+                                <select class="form-select" id="sortBy">
+                                    <option value="name">Name</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="rating">Rating</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-primary w-100" onclick="applyFilters()">Apply Filters</button>
+                            <button class="btn btn-outline-secondary w-100 mt-2" onclick="clearFilters()">Clear</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3>Products</h3>
+                        <div class="d-flex align-items-center">
+                            <span class="text-muted me-3" id="productCount">0 products found</span>
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-outline-secondary active" onclick="setView('grid')">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="setView('list')">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Loading Spinner -->
+                    <div class="text-center py-5" id="loadingSpinner">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2">Loading products...</p>
+                    </div>
+                    
+                    <!-- Products Container -->
+                    <div class="row" id="productsContainer">
+                        <!-- Products will be loaded dynamically -->
+                    </div>
+                    
+                    <!-- No Products Message -->
+                    <div class="text-center py-5 d-none" id="noProducts">
+                        <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                        <h4>No products found</h4>
+                        <p class="text-muted">Try adjusting your search criteria or browse our categories</p>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Products pagination" class="mt-4">
+                        <ul class="pagination justify-content-center" id="pagination">
+                            <!-- Pagination will be generated dynamically -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>ShopHub</h5>
+                    <p class="text-muted">Your trusted online marketplace for quality products</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="social-links">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 ShopHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/script.js"></script>
+</body>
+</html>

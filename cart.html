@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - ShopHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-bag me-2"></i>ShopHub
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="index.html" class="btn btn-outline-light">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shopping Cart -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="mb-4">
+                        <i class="fas fa-shopping-cart me-2"></i>Shopping Cart
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Empty Cart Message -->
+            <div class="text-center py-5" id="emptyCart">
+                <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                <h3>Your cart is empty</h3>
+                <p class="text-muted">Add some products to your cart to get started</p>
+                <a href="index.html" class="btn btn-primary">Start Shopping</a>
+            </div>
+
+            <!-- Cart Items -->
+            <div class="d-none" id="cartContent">
+                <div class="row">
+                    <!-- Cart Items List -->
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                    <div class="col-6">
+                                        <h5 class="mb-0">Items (<span id="itemCount">0</span>)</h5>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <button class="btn btn-outline-danger btn-sm" onclick="clearCart()">
+                                            <i class="fas fa-trash me-1"></i>Clear Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div id="cartItems">
+                                    <!-- Cart items will be loaded dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="col-lg-4">
+                        <div class="card sticky-top" style="top: 20px;">
+                            <div class="card-header">
+                                <h5 class="mb-0">Order Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">$0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Shipping:</span>
+                                    <span id="shipping">$0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Tax:</span>
+                                    <span id="tax">$0.00</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between fw-bold h5">
+                                    <span>Total:</span>
+                                    <span id="total">$0.00</span>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <div class="mb-3">
+                                        <label class="form-label">Promo Code</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" placeholder="Enter code" id="promoCode">
+                                            <button class="btn btn-outline-secondary" onclick="applyPromoCode()">Apply</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn btn-success btn-lg w-100" onclick="proceedToCheckout()" id="checkoutBtn">
+                                        <i class="fas fa-credit-card me-2"></i>Proceed to Checkout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommended Products -->
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h6 class="mb-0">You might also like</h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="recommendedProducts">
+                                    <!-- Recommended products will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Item Template -->
+    <template id="cartItemTemplate">
+        <div class="cart-item border-bottom p-3">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <img src="" alt="Product Image" class="img-fluid rounded cart-item-image">
+                </div>
+                <div class="col-md-4">
+                    <h6 class="cart-item-name mb-1"></h6>
+                    <small class="text-muted cart-item-sku"></small>
+                    <div class="mt-1">
+                        <span class="badge bg-secondary cart-item-category"></span>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="input-group" style="width: 120px;">
+                        <button class="btn btn-outline-secondary btn-sm qty-minus" type="button">-</button>
+                        <input type="number" class="form-control form-control-sm text-center qty-input" min="1">
+                        <button class="btn btn-outline-secondary btn-sm qty-plus" type="button">+</button>
+                    </div>
+                </div>
+                <div class="col-md-2 text-center">
+                    <div class="cart-item-price fw-bold"></div>
+                </div>
+                <div class="col-md-2 text-center">
+                    <div class="cart-item-total fw-bold text-primary"></div>
+                    <button class="btn btn-outline-danger btn-sm mt-2 remove-item">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Recommended Product Template -->
+    <template id="recommendedProductTemplate">
+        <div class="recommended-product mb-3 p-2 border rounded">
+            <div class="row align-items-center">
+                <div class="col-4">
+                    <img src="" alt="Product" class="img-fluid rounded">
+                </div>
+                <div class="col-8">
+                    <h6 class="recommended-name mb-1"></h6>
+                    <div class="recommended-price text-primary fw-bold"></div>
+                    <button class="btn btn-outline-primary btn-sm mt-1 add-recommended">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 ShopHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/script.js"></script>
+    <script>
+        // Load cart on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+            loadRecommendedProducts();
+        });
+    </script>
+</body>
+</html>

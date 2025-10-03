@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ShopHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-bag me-2"></i>ShopHub
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="index.html" class="btn btn-outline-light me-2">
+                    <i class="fas fa-arrow-left"></i> Back to Shop
+                </a>
+                <a href="cart.html" class="btn btn-outline-light">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge bg-danger" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Details -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Loading Spinner -->
+            <div class="text-center py-5" id="loadingSpinner">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Loading product details...</p>
+            </div>
+
+            <!-- Product Not Found -->
+            <div class="text-center py-5 d-none" id="productNotFound">
+                <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                <h3>Product Not Found</h3>
+                <p class="text-muted">The product you're looking for doesn't exist or has been removed.</p>
+                <a href="index.html" class="btn btn-primary">Back to Shop</a>
+            </div>
+
+            <!-- Product Details Container -->
+            <div class="d-none" id="productDetails">
+                <div class="row">
+                    <!-- Product Images -->
+                    <div class="col-lg-6">
+                        <div class="product-images">
+                            <div class="main-image mb-3">
+                                <img id="mainImage" src="" alt="Product Image" class="img-fluid rounded border">
+                            </div>
+                            <div class="thumbnail-images" id="thumbnailImages">
+                                <!-- Thumbnail images will be loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="col-lg-6">
+                        <div class="product-info">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                                    <li class="breadcrumb-item" id="breadcrumbCategory">Category</li>
+                                    <li class="breadcrumb-item active" aria-current="page" id="breadcrumbProduct">Product</li>
+                                </ol>
+                            </nav>
+
+                            <h1 id="productName" class="product-title mb-3"></h1>
+                            
+                            <div class="product-rating mb-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="stars me-2" id="productStars">
+                                        <!-- Stars will be generated dynamically -->
+                                    </div>
+                                    <span class="rating-text text-muted">(<span id="reviewCount">0</span> reviews)</span>
+                                </div>
+                            </div>
+
+                            <div class="product-pricing mb-4">
+                                <div class="price-container">
+                                    <span class="current-price h2 text-primary fw-bold" id="currentPrice">$0.00</span>
+                                    <span class="original-price text-muted text-decoration-line-through ms-2" id="originalPrice"></span>
+                                    <span class="discount-badge badge bg-success ms-2" id="discountBadge"></span>
+                                </div>
+                                <div class="availability mt-2">
+                                    <span class="badge" id="stockStatus">In Stock</span>
+                                </div>
+                            </div>
+
+                            <div class="product-description mb-4">
+                                <h5>Description</h5>
+                                <p id="productDescription" class="text-muted"></p>
+                            </div>
+
+                            <div class="product-features mb-4" id="productFeatures">
+                                <h5>Key Features</h5>
+                                <ul id="featuresList">
+                                    <!-- Features will be loaded dynamically -->
+                                </ul>
+                            </div>
+
+                            <div class="product-actions">
+                                <div class="quantity-selector mb-3">
+                                    <label class="form-label">Quantity:</label>
+                                    <div class="input-group" style="width: 150px;">
+                                        <button class="btn btn-outline-secondary" type="button" onclick="changeQuantity(-1)">-</button>
+                                        <input type="number" class="form-control text-center" value="1" min="1" id="quantityInput">
+                                        <button class="btn btn-outline-secondary" type="button" onclick="changeQuantity(1)">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="action-buttons">
+                                    <button class="btn btn-primary btn-lg me-2" onclick="addToCart()" id="addToCartBtn">
+                                        <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                                    </button>
+                                    <button class="btn btn-success btn-lg" onclick="buyNow()" id="buyNowBtn">
+                                        <i class="fas fa-bolt me-2"></i>Buy Now
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="product-meta mt-4">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small class="text-muted">SKU: <span id="productSku"></span></small>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="text-muted">Category: <span id="productCategory"></span></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Tabs -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <ul class="nav nav-tabs" id="productTabs">
+                            <li class="nav-item">
+                                <button class="nav-link active" id="description-tab" data-bs-toggle="tab" data-bs-target="#description">
+                                    Description
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" id="specifications-tab" data-bs-toggle="tab" data-bs-target="#specifications">
+                                    Specifications
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews">
+                                    Reviews
+                                </button>
+                            </li>
+                        </ul>
+                        
+                        <div class="tab-content p-4 border border-top-0">
+                            <div class="tab-pane fade show active" id="description">
+                                <div id="fullDescription">
+                                    <!-- Full description will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <div class="tab-pane fade" id="specifications">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <tbody id="specificationsTable">
+                                            <!-- Specifications will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-pane fade" id="reviews">
+                                <div id="reviewsContainer">
+                                    <div class="text-center py-4">
+                                        <p class="text-muted">No reviews available for this product yet.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Products -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <h3>Related Products</h3>
+                        <div class="row" id="relatedProducts">
+                            <!-- Related products will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 ShopHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/script.js"></script>
+    <script>
+        // Get product ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        
+        if (productId) {
+            loadProductDetails(productId);
+        } else {
+            showProductNotFound();
+        }
+    </script>
+</body>
+</html>
